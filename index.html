@@ -47,6 +47,10 @@ article{margin-top:52px}
 .num{margin:22px 0 6px;color:var(--amber);font:500 13px Futura,"Avenir Next",sans-serif;letter-spacing:.3em}
 .spark{max-width:44ch;margin:12px auto;font-weight:500}
 .when{color:var(--muted);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.watch{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;padding:10px 24px;border:1px solid var(--amber);border-radius:99px;color:var(--text);text-decoration:none;transition:background .2s}
+.watch svg{width:18px;height:18px;fill:var(--amber)}
+.watch:hover{background:rgba(224,160,62,.14)}
+.watch:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .sealed{margin-top:52px;padding:30px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 .sealed .num{margin-top:0}
 .follow{padding-top:8px}
@@ -55,7 +59,7 @@ article{margin-top:52px}
 .quick a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .quick svg{width:24px;height:24px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:680px){.quick{display:none}}
-@media (prefers-reduced-motion:reduce){a.link{transition:none}}
+@media (prefers-reduced-motion:reduce){a.link,.watch{transition:none}}
 </style>
 </head>
 <body>
@@ -85,7 +89,7 @@ article{margin-top:52px}
     <p class="num">II</p>
     <h2>Carnevale</h2>
     <p class="spark">Two cities keep trading places. There are no words.<br>The water is calm. For now.</p>
-    <p class="when">Soon on YouTube and Patreon</p>
+    <a class="watch" href="https://www.youtube.com/watch?v=q6y8Middl-I" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch on YouTube</a>
   </article>
   <div class="sealed">
     <p class="num">III &nbsp;·&nbsp; IV &nbsp;·&nbsp; V</p>
