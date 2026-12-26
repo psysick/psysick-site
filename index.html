@@ -50,8 +50,27 @@ article{margin-top:52px}
 .watch svg{width:18px;height:18px;fill:var(--amber)}
 .watch:hover{background:rgba(224,160,62,.14)}
 .watch:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.sealed{margin-top:52px;padding:30px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-.sealed .num{margin-top:0}
+.frame{position:relative}
+.lock{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 9px;border:1px solid var(--line);border-radius:99px;background:rgba(7,14,13,.82);color:var(--muted);font-size:12px;letter-spacing:.06em}
+.lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lock.open{border-color:var(--amber);color:var(--amber)}
+.door .lock{position:static;background:none}
+.next{margin-top:68px}
+.next .spark{text-wrap:balance}
+.doors{grid-template-columns:repeat(2,1fr);gap:20px 14px;margin-top:26px}
+.door.near{grid-column:1/-1}
+.door .num{margin:14px 0 8px}
+.when{margin-top:6px;color:var(--muted);font-size:14px;font-weight:500}
+.near .when{color:var(--text)}
+.art{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px}
+.leaf{fill:#14201E}.panel{fill:none;stroke:#2B3A37;stroke-width:1.5}
+.leak{fill:none;stroke:var(--amber);stroke-width:5;filter:blur(3px)}
+.key{fill:var(--amber)}
+.far .leak,.last .leak,.far .spill,.last .spill{display:none}
+.far .leaf,.last .leaf{stroke:#24322F;stroke-width:2}
+.far .halo{opacity:.55}.far .key{opacity:.8}
+.last .halo{opacity:.12}.last .key{opacity:.3}
+@media (min-width:680px){.doors{grid-template-columns:repeat(3,1fr)}.door.near{grid-column:auto}}
 .follow{padding-top:8px}
 .quick{display:flex;justify-content:center;gap:14px;margin-top:20px}
 .quick a{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--card)}
@@ -77,23 +96,44 @@ article{margin-top:52px}
 <section class="work" aria-label="Stories">
   <p class="lead">Every song hides a story. No spoilers. Well, almost.</p>
   <article>
-    <video class="loop" muted loop playsinline preload="none" poster="motion/kundalini.jpg" src="motion/kundalini.mp4" aria-label="Glowing eyes opening in the dark"></video>
+    <div class="frame"><video class="loop" muted loop playsinline preload="none" poster="motion/kundalini.jpg" src="motion/kundalini.mp4" aria-label="Glowing eyes opening in the dark"></video><span class="lock open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></svg>Unlocked</span></div>
     <p class="num">I</p>
     <h2>Kundalini</h2>
     <p class="spark">A quiet room. A man sits down to breathe.<br>Something else in the dark opens its eyes.</p>
     <a class="watch" href="https://www.youtube.com/watch?v=75U5jOcv2gM" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch on YouTube</a>
   </article>
   <article>
-    <video class="loop" muted loop playsinline preload="none" poster="motion/carnevale.jpg" src="motion/carnevale.mp4" aria-label="Gondolas resting under a red sunset"></video>
+    <div class="frame"><video class="loop" muted loop playsinline preload="none" poster="motion/carnevale.jpg" src="motion/carnevale.mp4" aria-label="Gondolas resting under a red sunset"></video><span class="lock open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></svg>Unlocked</span></div>
     <p class="num">II</p>
     <h2>Carnevale</h2>
     <p class="spark">Two cities keep trading places. There are no words.<br>The water is calm. For now.</p>
     <a class="watch" href="https://www.youtube.com/watch?v=q6y8Middl-I" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch on YouTube</a>
   </article>
-  <div class="sealed">
-    <p class="num">III &nbsp;·&nbsp; IV &nbsp;·&nbsp; V</p>
-    <p class="spark">Still sealed. One door at a time.</p>
-  </div>
+  <section class="next" aria-labelledby="next">
+    <h2 id="next">Next videos</h2>
+    <p class="spark">Three more songs behind three doors. They open one at a time.</p>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><radialGradient id="hole"><stop offset="0" stop-color="#E0A03E" stop-opacity=".75"/><stop offset="1" stop-color="#E0A03E" stop-opacity="0"/></radialGradient><radialGradient id="floor"><stop offset="0" stop-color="#E0A03E" stop-opacity=".55"/><stop offset="1" stop-color="#E0A03E" stop-opacity="0"/></radialGradient></defs></svg>
+    <ul class="doors">
+      <li class="door near">
+        <div class="frame"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#0A1312"/><ellipse class="spill" cx="160" cy="176" rx="150" ry="26" fill="url(#floor)"/><path class="leak" d="M112 176V82a48 48 0 0 1 96 0v94"/><path class="leaf" d="M114 176V82a46 46 0 0 1 92 0v94z"/><path class="panel" d="M126 164V84a34 34 0 0 1 68 0v80z"/><circle class="halo" cx="160" cy="112" r="34" fill="url(#hole)"/><path class="key" d="M160 104a6 6 0 0 1 3.2 11l2.8 13h-12l2.8-13a6 6 0 0 1 3.2-11z"/></svg></div>
+        <p class="num">III</p>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        <p class="when">Opens next</p>
+      </li>
+      <li class="door far">
+        <div class="frame"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#0A1312"/><ellipse class="spill" cx="160" cy="176" rx="150" ry="26" fill="url(#floor)"/><path class="leak" d="M112 176V82a48 48 0 0 1 96 0v94"/><path class="leaf" d="M114 176V82a46 46 0 0 1 92 0v94z"/><path class="panel" d="M126 164V84a34 34 0 0 1 68 0v80z"/><circle class="halo" cx="160" cy="112" r="34" fill="url(#hole)"/><path class="key" d="M160 104a6 6 0 0 1 3.2 11l2.8 13h-12l2.8-13a6 6 0 0 1 3.2-11z"/></svg></div>
+        <p class="num">IV</p>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        <p class="when">Later</p>
+      </li>
+      <li class="door last">
+        <div class="frame"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#0A1312"/><ellipse class="spill" cx="160" cy="176" rx="150" ry="26" fill="url(#floor)"/><path class="leak" d="M112 176V82a48 48 0 0 1 96 0v94"/><path class="leaf" d="M114 176V82a46 46 0 0 1 92 0v94z"/><path class="panel" d="M126 164V84a34 34 0 0 1 68 0v80z"/><circle class="halo" cx="160" cy="112" r="34" fill="url(#hole)"/><path class="key" d="M160 104a6 6 0 0 1 3.2 11l2.8 13h-12l2.8-13a6 6 0 0 1 3.2-11z"/></svg></div>
+        <p class="num">V</p>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>
+        <p class="when">Later</p>
+      </li>
+    </ul>
+  </section>
 </section>
 <main class="follow">
   <h2>Listen and follow</h2>
