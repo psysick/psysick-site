@@ -75,19 +75,33 @@
 
   let rest = null;                              // the first tilt reading is the resting position
   const onTilt = e => { if (head || e.gamma == null) return; rest = rest || [e.gamma, e.beta]; tx = lim((e.gamma - rest[0]) / 18); ty = lim((e.beta - rest[1]) / 18); last = performance.now(); };
-  const tiltButton = document.getElementById('tilt');
-  if (matchMedia('(pointer: coarse)').matches && window.DeviceOrientationEvent) {
-    if (DeviceOrientationEvent.requestPermission) {
-      tiltButton.hidden = false;
-      tiltButton.onclick = async () => {
-        try { if (await DeviceOrientationEvent.requestPermission() === 'granted') { addEventListener('deviceorientation', onTilt); tiltButton.hidden = true; say('Tilt your phone'); } else say('Tilt not allowed'); }
-        catch (err) { say('Tilt not available'); }
-      };
-    } else addEventListener('deviceorientation', onTilt);
+  const byId = id => document.getElementById(id);
+  const tag = byId('tag'), menu = byId('menu'), tiltButton = byId('tilt'), plainButton = byId('plain'), camButton = byId('cam');
+  const asks = !!(matchMedia('(pointer: coarse)').matches && window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission);
+  if (matchMedia('(pointer: coarse)').matches && window.DeviceOrientationEvent && !asks) addEventListener('deviceorientation', onTilt);
+  let mode = '';                                // '', 'camera' or 'tilt': what the visitor chose
+  function show(open) {                         // once something is chosen, the menu folds into a tag
+    tag.hidden = !mode; menu.hidden = !!mode && !open;
+    tag.textContent = mode === 'camera' ? 'Camera on' : 'Tilt on'; tag.setAttribute('aria-expanded', String(!!mode && open));
+    camButton.hidden = mode === 'camera'; tiltButton.hidden = !asks || mode === 'tilt'; plainButton.hidden = !mode;
   }
+  tag.onclick = () => show(menu.hidden);
+  addEventListener('scroll', () => { if (mode && !menu.hidden) show(false); }, { passive: true });
+  addEventListener('pointerdown', e => { if (mode && !menu.hidden && !ui.contains(e.target)) show(false); });
+  function reset() {                            // back to how the page opened
+    wanted = false; stopCamera(); if (asks) removeEventListener('deviceorientation', onTilt);
+    mode = ''; rest = null; tx = ty = 0; say(''); show(false);
+  }
+  tiltButton.onclick = async () => {
+    try {
+      if (await DeviceOrientationEvent.requestPermission() !== 'granted') return say('Tilt not allowed');
+      wanted = false; stopCamera(); rest = null; addEventListener('deviceorientation', onTilt); mode = 'tilt'; say('Tilt your phone'); show(false);
+    } catch (err) { say('Tilt not available'); }
+  };
+  plainButton.onclick = reset;
 
   let wanted = false, stream = null, detector = null, starting = false;
-  const video = document.getElementById('eye'), camButton = document.getElementById('cam');
+  const video = byId('eye');
   function stopCamera() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; head = false; tz = 1.22; }
   async function startCamera() {
     if (stream || starting) return;
@@ -98,9 +112,11 @@
         const { FaceDetector, FilesetResolver } = await import(lib + '/vision_bundle.mjs');
         detector = await FaceDetector.createFromOptions(await FilesetResolver.forVisionTasks(lib + '/wasm'), { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite' }, runningMode: 'VIDEO' });
       }
+      if (!wanted) { starting = false; return; }
       stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' } });
       video.srcObject = stream; await video.play();
-      head = true; wanted = true; camButton.textContent = 'Stop camera'; say('The video stays on your device');
+      if (!wanted) { starting = false; return stopCamera(); }
+      head = true; wanted = true; mode = 'camera'; say('The video stays on your device'); show(false);
       let base = 0;
       const mine = stream;
       const track = () => {
@@ -115,10 +131,11 @@
       };
       track();
       if (!seen.size) stopCamera();
-    } catch (err) { stopCamera(); wanted = false; camButton.textContent = 'Use my camera'; say('Camera not available here'); }
+    } catch (err) { reset(); say('Camera not available here'); }
     starting = false;
   }
-  camButton.onclick = () => { if (wanted) { wanted = false; stopCamera(); camButton.textContent = 'Use my camera'; say(''); } else { say('Starting the camera…'); startCamera(); } };
+  camButton.onclick = () => { say('Starting the camera…'); wanted = true; startCamera(); };
+  show(false);
 
   panes.forEach(p => io.observe(p));
 })();
