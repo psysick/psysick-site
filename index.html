@@ -16,8 +16,9 @@
 <style>
 :root{--bg:#070E0D;--card:#111B19;--line:#24322F;--text:#EBE3D3;--muted:#A89F8E;--amber:#E0A03E;--ice:#BEEBFF}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color-scheme:dark}
-body{font:600 17px/1.45 "Avenir Next",Montserrat,system-ui,sans-serif;color:var(--text);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font:600 17px/1.45 "Avenir Next",Montserrat,system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+#site{position:relative;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;scroll-snap-align:start;z-index:0}
 #flow{position:absolute;top:0;left:0;width:100%;height:280px;z-index:-1;pointer-events:none}
 main{width:100%;max-width:440px;padding:72px 20px 0;text-align:center}
 main.follow{padding:36px 20px 32px;flex:1}
@@ -77,10 +78,37 @@ article{margin-top:52px}
 .quick a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .quick svg{width:24px;height:24px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:680px){.quick{display:none}}
-@media (prefers-reduced-motion:reduce){a.link,.watch{transition:none}}
+.window{position:relative;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000 center/cover no-repeat}
+.window canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.window.live canvas{opacity:1}
+.words{position:absolute;left:5vw;right:5vw;bottom:11vh;text-shadow:0 2px 18px #000,0 0 6px #000}
+.words h2{text-align:left;font-size:clamp(30px,6vw,76px);letter-spacing:.14em}
+.words p{margin:.3em 0 1em;font-weight:500}
+.words .watch{background:rgba(7,14,13,.55)}
+.down{position:absolute;left:50%;bottom:2.5vh;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;color:var(--text);text-decoration:none;filter:drop-shadow(0 0 6px #000)}
+.down svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#look{position:fixed;top:12px;right:12px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#look[hidden],#look [hidden]{display:none}
+#look button,#look a{font:600 14px "Avenir Next",system-ui,sans-serif;color:var(--text);background:rgba(7,14,13,.6);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none}
+#look small{font-size:12px;text-shadow:0 0 8px #000,0 0 3px #000}
+#eye{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){a.link,.watch,.window canvas{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="look"><button id="cam" type="button">Use my camera</button><button id="tilt" type="button" hidden>Use tilt</button><a href="#site">Skip to the site</a><small></small></div>
+<video id="eye" playsinline muted></video>
+<section class="window" id="window-carnevale" data-scene="carnevale" style="background-image:url(win/carnevale-scene.jpg)" aria-label="Carnevale">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words"><h2>Carnevale</h2><p>Someone left the light on.</p><a class="watch" href="https://www.youtube.com/watch?v=q6y8Middl-I" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch on YouTube</a></div>
+  <a class="down" href="#window-kundalini" aria-label="Next window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</section>
+<section class="window" id="window-kundalini" data-scene="kundalini" data-depth=".55" style="background-image:url(win/kundalini-scene.jpg)" aria-label="Kundalini">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words"><h2>Kundalini</h2><p>He never opened his eyes.</p><a class="watch" href="https://www.youtube.com/watch?v=75U5jOcv2gM" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch on YouTube</a></div>
+  <a class="down" href="#site" aria-label="On to the site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</section>
+<div id="site">
 <canvas id="flow" aria-hidden="true"></canvas>
 <main>
   <img class="portrait" src="img/portrait.jpg" width="168" height="168" alt="Psysick: a face behind glowing neon glasses">
@@ -152,6 +180,7 @@ article{margin-top:52px}
   </ul>
 </main>
 <footer>© 2026 Psysick Inc.<span class="sig"><img src="img/hermes.svg" alt="" width="14" height="15">Made with Hermes</span></footer>
+</div>
 <script>
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,all=document.querySelectorAll('.loop');
 if(still){all.forEach(v=>v.controls=true);return}
@@ -159,5 +188,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.pl
 all.forEach(v=>io.observe(v))})();
 </script>
 <script src="flow.js"></script>
+<script src="windows.js"></script>
 </body>
 </html>
